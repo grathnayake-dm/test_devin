@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Day-to-Day Task Manager</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Personal planner</p>
+          <h1>Organize your day-to-day tasks</h1>
+          <p class="hero-text">
+            Capture priorities, due dates, and notes in one clean workspace.
+            Your tasks stay saved in this browser.
+          </p>
+        </div>
+        <div class="stats" aria-label="Task summary">
+          <div>
+            <strong id="totalTasks">0</strong>
+            <span>Total</span>
+          </div>
+          <div>
+            <strong id="openTasks">0</strong>
+            <span>Open</span>
+          </div>
+          <div>
+            <strong id="doneTasks">0</strong>
+            <span>Done</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <form id="taskForm" class="task-form">
+          <div class="field full">
+            <label for="taskTitle">Task</label>
+            <input
+              id="taskTitle"
+              name="title"
+              type="text"
+              placeholder="e.g. Submit weekly report"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="taskDate">Due date</label>
+            <input id="taskDate" name="date" type="date" />
+          </div>
+          <div class="field">
+            <label for="taskPriority">Priority</label>
+            <select id="taskPriority" name="priority">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="taskNotes">Notes</label>
+            <textarea
+              id="taskNotes"
+              name="notes"
+              rows="3"
+              placeholder="Add context, links, or reminders"
+            ></textarea>
+          </div>
+          <button type="submit" class="primary-button">Add task</button>
+        </form>
+      </section>
+
+      <section class="toolbar" aria-label="Task filters and search">
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button class="filter-button active" type="button" data-filter="all">
+            All
+          </button>
+          <button class="filter-button" type="button" data-filter="open">
+            Open
+          </button>
+          <button class="filter-button" type="button" data-filter="done">
+            Done
+          </button>
+        </div>
+        <label class="search">
+          <span>Search</span>
+          <input id="taskSearch" type="search" placeholder="Search tasks" />
+        </label>
+      </section>
+
+      <section class="task-list-section">
+        <div id="emptyState" class="empty-state">
+          <h2>No tasks yet</h2>
+          <p>Add your first task to start planning your day.</p>
+        </div>
+        <ul id="taskList" class="task-list" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <template id="taskTemplate">
+      <li class="task-card">
+        <label class="task-toggle">
+          <input type="checkbox" />
+          <span class="checkmark" aria-hidden="true"></span>
+        </label>
+        <div class="task-content">
+          <div class="task-header">
+            <h2></h2>
+            <span class="priority"></span>
+          </div>
+          <p class="notes"></p>
+          <div class="meta">
+            <span class="due-date"></span>
+            <span class="created-date"></span>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="edit-button" type="button">Edit</button>
+          <button class="delete-button" type="button">Delete</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
