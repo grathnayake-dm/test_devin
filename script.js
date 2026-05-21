@@ -174,11 +174,28 @@ function deleteTask(id) {
 }
 
 function formatDate(dateValue) {
+  const date = parseDate(dateValue);
+
+  if (!date) {
+    return "Invalid date";
+  }
+
   return new Intl.DateTimeFormat("en", {
     month: "short",
     day: "numeric",
     year: "numeric",
-  }).format(new Date(`${dateValue}`));
+  }).format(date);
+}
+
+function parseDate(dateValue) {
+  const isoDate = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateValue);
+
+  if (isoDate) {
+    return new Date(Number(isoDate[1]), Number(isoDate[2]) - 1, Number(isoDate[3]));
+  }
+
+  const date = new Date(dateValue);
+  return Number.isNaN(date.getTime()) ? null : date;
 }
 
 function isOverdue(task) {
@@ -186,7 +203,13 @@ function isOverdue(task) {
     return false;
   }
 
+  const dueDate = parseDate(task.dueDate);
+
+  if (!dueDate) {
+    return false;
+  }
+
   const today = new Date();
   today.setHours(0, 0, 0, 0);
-  return new Date(task.dueDate) < today;
+  return dueDate < today;
 }
